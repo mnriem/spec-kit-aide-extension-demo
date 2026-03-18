@@ -193,6 +193,8 @@ Then apply any recommendations you think should be applied. The feedback loop is
 
 ## Result
 
+> **This demo intentionally stops after the first three work items.** The full roadmap contains dozens of deliverables across multiple stages — authentication, portfolio management, trade logging, dashboards, and more. The purpose here is to demonstrate the workflow, not to build the entire application. You can continue from where this left off by running the repeating cycle above until every item in the roadmap is complete.
+
 A greenfield full-stack web application — Spring Boot 4 (JDK 25) backend with an embedded React 19 (MUI 6) frontend, PostgreSQL database, and Docker Compose orchestration — scaffolded and built entirely through structured agent workflows. The application serves the React UI directly from the Spring Boot backend at `http://localhost:8080` with no separate frontend server required in production.
 
 ### What was delivered
