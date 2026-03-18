@@ -171,6 +171,34 @@ The third work item was completed. The React frontend now builds via Maven and i
 
 ## The Repeating Cycle
 
+The full AIDE workflow and how the feedback loop connects to every step:
+
+```mermaid
+flowchart TD
+    A[1. Create Vision] --> B[2. Create Roadmap]
+    B --> C[3. Create Progress]
+    C --> D[4. Create Queue<br/>~10 items per batch]
+    D --> E[5. Create Item<br/>Pick item & create spec]
+    E --> F[6. Execute Item<br/>Implement & update progress]
+
+    F -->|More items<br/>in queue| E
+    F -->|Queue empty| D
+    F -->|All stages<br/>complete| End[Project Complete]
+
+    A -.-> G[7. Feedback Loop]
+    B -.-> G
+    C -.-> G
+    D -.-> G
+    E -.-> G
+    F -.-> G
+    G -.-> A
+    G -.-> B
+    G -.-> C
+    G -.-> D
+    G -.-> E
+    G -.-> F
+```
+
 From this point forward, the workflow is a simple loop:
 
 ```
@@ -224,3 +252,36 @@ This walkthrough demonstrates that the AIDE extension for spec-kit can drive a c
 The key insight: the agents are only as good as the context you give them. A detailed vision prompt produced well-structured downstream artifacts with minimal correction needed. The feedback loop is the mechanism that makes this sustainable — it doesn't just fix individual work items, it refines the process itself. Each round of feedback can surface systemic issues (overly heavy testing, misaligned scope, missing constraints) that improve every subsequent artifact, not just the current one.
 
 For teams considering this workflow: treat the vision and work item review steps as investments, and use the feedback loop liberally. The few minutes spent refining each artifact before execution will save significantly more time than debugging misaligned implementations after the fact.
+
+---
+
+## FAQ
+
+**What if a work item doesn't execute correctly?**
+Stay in the same chat session and keep talking to the agent until the issue is resolved. If execution missed something, tell it what's wrong — it will continue working. You don't need to re-run `execute-item` from scratch; just chat through the problem until the deliverable matches what you want.
+
+**What is the feedback loop for?**
+Use `/speckit.aide.feedback-loop "Show me feedback"` at the end of a chat session — after a work item is done — to analyze what went well, what went wrong, and where human intervention was needed. It's a retrospective step that refines the process itself, not a debugging tool for in-progress work. The recommendations it surfaces improve the quality of future work items and reduce the need for manual correction over time.
+
+**What if I disagree with the generated vision or roadmap?**
+Edit the Markdown files directly. They live in `docs/aide/` and are plain text. After editing, re-run the agents from the level below the document you changed so downstream artifacts reflect your updates. For example, if you edit the vision, re-run `create-roadmap`, then `create-progress`, then `create-queue`, and so on. Changes don't cascade automatically — each downstream document needs to be updated by the agent.
+
+**What if the agent generates a work item I don't want?**
+Work items are created from the descriptions in the queue, so the queue is where you intervene. Review the queue before running `create-item` — if you don't want an item, remove it from the queue. If the item is fine but the description is wrong, update the description in the queue so the generated work item reflects what you actually need. If you've already generated the work item, you can delete it from `docs/aide/items/` and remove it from the queue. Running `create-item` again will then pick the next item in the queue. Alternatively, edit the work item directly before executing it.
+
+**What if I want to change the tech stack mid-project?**
+It depends on whether it's a platform pivot. Swapping PostgreSQL for MongoDB, replacing React with Angular, or moving from Spring Boot to Quarkus are platform pivots — once you have code, that's a migration, not a fresh build. Your project is now brownfield. Restart with the AIDE in-place migration preset (soon to be released) from `create-vision` to perform the migration as its own structured workflow before you continue adding new features.
+
+If the change isn't a platform pivot — adding features, expanding scope, evolving the vision, even significantly — just update the vision and roadmap documents, re-run the downstream agents, and continue the normal cycle. As long as you're building on the same platform, the existing `new` workflow handles it.
+
+**What if the execution introduces a bug?**
+Fix it in the same chat session — you're already there while executing the work item, so keep talking to the agent until it's resolved. Once fixed, continue the cycle. If the bug pattern suggests a systemic issue, use the feedback loop at the end of the session to surface it so future items avoid the same mistake.
+
+**What if I want to add something not in the roadmap?**
+Edit `docs/aide/roadmap.md` and `docs/aide/progress.md` to include the new deliverable. The next queue generation will pick it up. Alternatively, create a work item manually in `docs/aide/items/` and execute it.
+
+**Can I run multiple items in parallel?**
+Yes, but you'll need to isolate their environments — for example, using Dev Containers or Docker — to avoid conflicts. You'll also need to specify the queue and work item numbers explicitly so parallel executions don't trample on each other by picking the same next item.
+
+**Does this work for brownfield projects?**
+Yes, by using AIDE presets (soon to be released) for feature development, bug-fixing, technical debt, in-place migration, and side-by-side migration. Each preset follows the same structured workflow as the `new` scenario shown in this demo (the default for the AIDE extension) — at minimum its own 7 prompts covering vision through execution and feedback. For more information about Spec Kit presets, see the [Presets README](https://github.com/github/spec-kit/blob/main/presets/README.md) and [Making Spec Kit Your Own: Extensions & Presets](https://github.com/github/spec-kit#-making-spec-kit-your-own-extensions--presets) in the Spec-Kit README.
