@@ -261,7 +261,7 @@ For teams considering this workflow: treat the vision and work item review steps
 Stay in the same chat session and keep talking to the agent until the issue is resolved. If execution missed something, tell it what's wrong — it will continue working. You don't need to re-run `execute-item` from scratch; just chat through the problem until the deliverable matches what you want.
 
 **What is the feedback loop for?**
-Use `/speckit.aide.feedback-loop "Show me feedback"` at the end of a chat session — after a work item is done — to analyze what went well, what went wrong, and where human intervention was needed. It's a retrospective step that refines the process itself, not a debugging tool for in-progress work. The recommendations it surfaces improve the quality of future work items and reduce the need for manual correction over time.
+Use `/speckit.aide.feedback-loop "Show me feedback"` at the end of a chat session — after a work item is done — to analyze what went well, what went wrong, and where human intervention was needed. It's a retrospective step that refines the process itself, not a debugging tool for in-progress work. The recommendations it surfaces improve the quality of future work items and reduce the need for manual correction over time. Don't forget to ask the agent to apply the recommendations you want it to apply!
 
 **What if I disagree with the generated vision or roadmap?**
 Edit the Markdown files directly. They live in `docs/aide/` and are plain text. After editing, re-run the agents from the level below the document you changed so downstream artifacts reflect your updates. For example, if you edit the vision, re-run `create-roadmap`, then `create-progress`, then `create-queue`, and so on. Changes don't cascade automatically — each downstream document needs to be updated by the agent.
@@ -284,4 +284,13 @@ Edit `docs/aide/roadmap.md` and `docs/aide/progress.md` to include the new deliv
 Yes, but you'll need to isolate their environments — for example, using Dev Containers or Docker — to avoid conflicts. You'll also need to specify the queue and work item numbers explicitly so parallel executions don't trample on each other by picking the same next item.
 
 **Does this work for brownfield projects?**
-Yes, by using AIDE presets (soon to be released) for feature development, bug-fixing, technical debt, in-place migration, and side-by-side migration. Each preset follows the same structured workflow as the `new` scenario shown in this demo (the default for the AIDE extension) — at minimum its own 7 prompts covering vision through execution and feedback. For more information about Spec Kit presets, see the [Presets README](https://github.com/github/spec-kit/blob/main/presets/README.md) and [Making Spec Kit Your Own: Extensions & Presets](https://github.com/github/spec-kit#-making-spec-kit-your-own-extensions--presets) in the Spec-Kit README.
+Not out of the box. The AIDE extension's default workflow (shown in this demo) is designed for greenfield projects. For brownfield scenarios, AIDE presets (soon to be released) will tailor the workflow for each scenario:
+
+- **Feature development** — adding new features to an existing project
+- **Bug-fixing** — diagnosing and fixing bugs with root cause analysis and regression testing
+- **Addressing technical debt** — improving code design and quality while keeping the same technology stack
+- **In-place migration** — replacing one technology with another within the existing codebase
+- **Side-by-side migration** — rebuilding with old and new codebases coexisting on disk during development
+
+**What are Spec Kit presets?**
+Presets layer on top of the AIDE extension, shaping *what* the agents produce by overriding and/or augmenting the templates and commands that guide them. Each preset provides at minimum its own 7 prompts covering vision through execution and feedback. Beyond development scenarios, presets can also encode company practices, industry standards, or regulatory requirements. For more information, see [Making Spec Kit Your Own: Extensions & Presets](https://github.com/github/spec-kit#-making-spec-kit-your-own-extensions--presets) in the Spec-Kit README.
