@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: familytrade
+  datasource:
+    url: jdbc:h2:mem:familytrade
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+server:
+  port: 8080
+
+---
+# Local development profile (active by default)
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:postgresql://localhost:5432/familytrade
+    username: familytrade
+    password: familytrade
+  jpa:
+    show-sql: true
+
+---
+# Docker profile
+spring:
+  config:
+    activate:
+      on-profile: docker
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres}:${DB_PORT:5432}/${DB_NAME:familytrade}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
