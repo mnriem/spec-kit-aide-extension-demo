@@ -53,20 +53,47 @@ Note that `docs/aide/progress.md` MUST be updated (📋 → 🚧 → ✅) when t
 #### 4. Project-Specific Adaptations
 If this project has unique needs (e.g., specific test strategy, deployment process), adapt the template accordingly. Document any template changes in the work item.
 
-#### 5. Verification
+#### 5. Testing Prerequisites (CRITICAL)
 
-**Before writing this section, read `docs/aide/vision.md` to determine the project's testing philosophy.** Scale the verification section to match:
+Document exactly what's needed to test the feature:
 
-- **If the vision specifies minimal/lean testing (e.g., MVP, prototype):** Include only a short "Verification" section with the minimum steps to confirm the feature works (e.g., build succeeds, app starts, key endpoint responds). Do NOT include detailed checklists, validation templates, expected outcomes tables, or service startup guides unless the item genuinely requires external services that are non-obvious to set up.
+**Required Services**
+- List all external services needed (databases, APIs, message queues, etc.)
+- For each service: name, version, Docker image/command to start, port
+- Example: PostgreSQL 15+ (Docker: `docker compose up -d postgres`, Port: 5432)
 
-- **If the vision specifies comprehensive testing:** Include the full testing documentation:
-  - Required Services (name, version, Docker command, port)
-  - Environment Configuration (env vars, secrets, config files)
-  - Manual Validation Checklist
-  - Expected Outcomes
-  - Validation Documentation Template
+**Environment Configuration**
+- Environment variables required
+- User secrets to set (with example commands)
+- Configuration files to create
+- Ports that must be available
 
-**Default to minimal.** Only expand when the vision explicitly calls for thorough testing or the feature involves complex multi-service orchestration that would be unclear without documentation.
+**Manual Validation Checklist**
+- [ ] Build succeeds
+- [ ] Tests pass (if applicable)
+- [ ] **Services started**: List commands to start required services
+- [ ] **Application runs**: List command to start application
+- [ ] **Feature verified**: Specific steps to verify the feature works
+- [ ] **Data verified**: Database queries, API calls, or file checks to verify data
+- [ ] **Health checks pass**: URL and expected response
+
+**Expected Outcomes**
+Provide concrete, verifiable results:
+- For database work: "7 tables created (list names)", "4 seed users with hashed passwords"
+- For API work: "Endpoint responds 200 OK", "Response contains expected fields"
+- For UI work: "Page loads without errors", "Form submission succeeds"
+
+**Validation Documentation Template**
+
+```markdown
+## Validation Results
+- [ ] Service started: [service name]
+- [ ] Application started successfully
+- [ ] Database tables verified: [list tables or N/A]
+- [ ] Seed data verified: [describe or N/A]
+- [ ] API endpoints verified: [list endpoints or N/A]
+- [ ] Screenshots captured: [if UI changes]
+```
 
 #### 6. Project-Specific Sections (Add as needed)
 
