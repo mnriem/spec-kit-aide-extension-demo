@@ -19,7 +19,7 @@ This project demonstrates AI-assisted development using [spec-kit](https://githu
 ## Step 1 — Install spec-kit
 
 ```bash
-specify init . --ai copilot
+specify init . --integration copilot --script sh
 ```
 
 This scaffolded the spec-kit structure and installed the Copilot custom agents.
